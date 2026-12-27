@@ -2,7 +2,7 @@
 import { buildLeague, LEAGUES } from '../lib/pro.mjs';
 
 const get = async url => {
-  const res = await fetch(url, { signal: AbortSignal.timeout(25000) });
+  const res = await fetch(url, { signal: AbortSignal.timeout(60000) });
   if (!res.ok) throw new Error(`Source answered ${res.status}`);
   return res.json();
 };

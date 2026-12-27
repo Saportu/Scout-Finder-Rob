@@ -212,7 +212,7 @@ $('#filters').addEventListener('input', e => { form[e.target.name] = e.target.ty
 let qt; $('#q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { shown = 50; if (tab === 'data') tab = 'players'; render(); }, 120); });
 $('#filterBtn').addEventListener('click', e => { const o = $('#filters').classList.toggle('open'); e.target.setAttribute('aria-expanded', o); });
 addEventListener('storage', e => { if (e.key === KEY && e.newValue) { S = { ...blank(), ...JSON.parse(e.newValue) }; build(); render(); } }); // second tab open
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); // without it the app still works, only not offline
 
 // Fresh pro stats on every visit. Until they arrive, or with no signal, the saved copy is shown.
 let lastLive = 0;
@@ -222,7 +222,7 @@ async function refresh() {
   let done = 0;
   say('Getting the latest stats');
   const got = (await Promise.allSettled(keys.map(async k => {
-    const r = await fetch('api/live?league=' + k, { signal: AbortSignal.timeout(90000) }), x = r.ok && await r.json();
+    const r = await fetch('api/live?league=' + k, { signal: AbortSignal.timeout(120000) }), x = r.ok && await r.json();
     if (x?.league !== k || ![x.teams, x.players, x.games].every(Array.isArray)) throw new Error(k);
     say(`Getting the latest stats, ${++done} of ${keys.length} leagues`);
     return x;

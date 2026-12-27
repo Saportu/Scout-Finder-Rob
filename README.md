@@ -2,6 +2,8 @@
 
 A free soccer scouting database and search engine. It finds players, teams and games worth a look, explains why, and leaves the decision to the scout. It starts in the Tampa area and also covers Florida and the rest of the US.
 
+**Open the app: https://scout-finder-psi.vercel.app**
+
 ## What it does
 
 - **Search in plain words.** Try `winger near Tampa`, `U23 strikers`, `college level center-backs over 6'0` or `Rowdies`.
@@ -32,7 +34,7 @@ cd Scout-Finder-Rob
 node dev.mjs
 ```
 
-Open http://localhost:8765. The first refresh can take about 20 seconds. The saved copy shows while you wait.
+Open http://localhost:8765. A refresh can take up to a minute when the stats source is busy. The saved copy shows while you wait.
 
 You can also double-click `index.html`. That shows the saved copy only, without live stats.
 

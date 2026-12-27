@@ -1,5 +1,5 @@
 // Keeps a copy of the app on the device so it opens with no signal. Raise the number when any file changes.
-const CACHE = 'scout-finder-4', FILES = ['./', 'index.html', 'style.css', 'data.js', 'core.js', 'app.js', 'manifest.webmanifest', 'icon.png'];
+const CACHE = 'scout-finder-5', FILES = ['./', 'index.html', 'style.css', 'data.js', 'core.js', 'app.js', 'manifest.webmanifest', 'icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('scout-finder-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
